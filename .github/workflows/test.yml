@@ -30,3 +30,13 @@ jobs:
       # Run the tests and measure the coverage
       - name: Run tests with coverage
         run: npm run coverage
+
+      # Send the coverage report to Coveralls.
+      # "if: always()" sends it even when tests fail (the library has known bugs).
+      # GITHUB_TOKEN is created by GitHub automatically, so no token is stored in the repo.
+      - name: Upload coverage to Coveralls
+        if: always()
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          file: coverage/lcov.info
